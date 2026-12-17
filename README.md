@@ -22,40 +22,17 @@ A centralized college placement portal built with **PHP 8.5+ (PDO)**, **MySQL / 
 └── uploads/        # Resumes, logos, and avatars (script execution blocked)
 ```
 
-## Running in VS Code with Docker
+## Local Setup (XAMPP)
 
-Open this folder in **VS Code** (`code .`). Recommended extensions: **Docker** (`ms-azuretools.vscode-docker`) and **Dev Containers** (`ms-vscode-remote.remote-containers`).
-
-> Note: This repository currently runs on native XAMPP/Apache and does not ship a `docker-compose.yml`. To containerize it locally, add a `docker-compose.yml` alongside the project (mounting into `/var/www/html/student-placement-system` so `BASE_URL` in `config/config.php` resolves automatically):
-
-```yaml
-services:
-  app:
-    image: php:8.5-apache
-    ports:
-      - "8080:80"
-    volumes:
-      - .:/var/www/html/student-placement-system
-    command: bash -c "docker-php-ext-install pdo_mysql && apache2-foreground"
-    depends_on:
-      - db
-
-  db:
-    image: mariadb:10.4
-    environment:
-      MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: campushire_db
-    ports:
-      - "3306:3306"
-```
-
-1. **Update DB host/credentials** in `config/config.php` (`DB_HOST` → `db`, `DB_PASS` → `root`) and `database/migrate.php` (`$host` → `db`).
-2. **Start containers & migrate** from the VS Code terminal:
+1. **Prerequisites:** [XAMPP](https://www.apachefriends.org/) with **PHP 8.5+** (PDO MySQL enabled) and **MySQL / MariaDB** running.
+2. **Place project in web root:** Clone or copy this repository to `htdocs/student-placement-system` (so `BASE_URL` in `config/config.php` resolves automatically).
+3. **Start Apache and MySQL** from the XAMPP Control Panel.
+4. **Configure database credentials** (if your MySQL `root` user has a password, update `DB_PASS` in `config/config.php` and `$pass` in `database/migrate.php`).
+5. **Run migrations & seed data:**
    ```bash
-   docker compose up -d
-   docker compose exec app php /var/www/html/student-placement-system/database/migrate.php
+   php database/migrate.php
    ```
-3. **Open in browser:** `http://localhost:8080/student-placement-system/` (or `http://localhost/student-placement-system/` if running locally via XAMPP).
+6. **Open in browser:** `http://localhost/student-placement-system/`
 
 ## Seeded Demo Accounts (`Login.csv`)
 
