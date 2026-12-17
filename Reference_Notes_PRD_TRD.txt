@@ -1,0 +1,436 @@
+1. Project concept
+Student Placement Management System
+
+A web application where a college manages students, companies, job opportunities, applications, interviews, and placements from one system.
+
+Main roles
+PUBLIC
+  │
+  ▼
+Landing Page
+  │
+  ├── Student
+  │     ├── Signup
+  │     └── Login
+  │
+  ├── Company
+  │     ├── Signup
+  │     └── Login
+  │
+  └── Admin
+        └── Login
+              │
+              ▼
+        Role-based Dashboard
+
+I would not allow public Admin signup. Admin accounts should be created manually in the database or by an existing admin.
+
+2. Features by role
+👨‍🎓 Student
+- Authentication
+Signup
+Login
+Logout
+Forgot password
+Change password
+
+- Profile
+Personal information
+College information
+Course/branch
+Academic details
+Skills
+Resume upload
+Profile completion percentage
+- Jobs
+View available jobs
+Search jobs
+ - Filter by:
+ Company
+ Job type
+ Location
+ Salary
+ Eligibility
+View job details
+
+- Applications
+Apply for job
+View applied jobs
+Application status
+Withdraw application, optional
+
+- Placement
+View interview schedule
+View shortlisted jobs
+View final selection status
+Placement history
+
+- Dashboard
+
+3. 🏢 Company
+- Authentication
+Signup
+Login
+Logout
+Change password
+
+- Company Profile
+Company name
+Industry
+Website
+Description
+Location
+Contact person
+Contact information
+
+- Job Management
+Create job
+Edit job
+Delete/close job
+View job postings
+
+- Applicant Management
+View applicants
+Search applicants
+Filter applicants
+View student profile
+View resume
+Shortlist
+Reject
+
+- Interview Management
+Schedule interview
+Set date/time
+Add interview location/link
+Update result
+
+- Dashboard 
+
+4. 👨‍💼 Admin
+
+Admin is the control center.
+
+- Dashboard
+Total students
+Total companies
+Active jobs
+Applications
+Placements
+Placement percentage
+
+- Student Management
+Add student
+View students
+Edit student
+Delete/deactivate student
+Search/filter students
+
+- Company Management
+View companies
+Approve company
+Reject company
+Edit company
+Deactivate company
+
+- Job Management
+View all jobs
+Approve jobs
+Edit jobs
+Close jobs
+Delete jobs
+
+- Application Management
+View all applications
+Track application status
+Shortlisting information
+
+- Placement Management
+Selected students
+Company-wise placements
+Branch-wise placements
+Placement statistics
+
+- Reports
+Total placements
+Placement percentage
+Company participation
+Student applications
+Selected students
+
+5. Public Landing Page
+
+This comes before everything else.
+
+Landing Page sections -> LOGO, Name-> CampusHire, Home, about, How it works, companies, Contact, Login / Register, Footer (About, Contact, Privacy, Terms, Login, Register).
+
+
+6. Authentication flow
+
+This is the backbone of the project.
+
+Landing page
+                Landing Page
+                     │
+             ┌───────┴───────┐
+             ▼               ▼
+          Login           Register
+             │               │
+             ▼               ▼
+       Select/Detect      Select Role
+          Role                │
+             │          ┌─────┴─────┐
+             │          ▼           ▼
+             │       Student      Company
+             │          │           │
+             └──────────┴───────────┘
+                        │
+                   Validate
+                     User
+                        │
+                        ▼
+                  Create Session
+                        │
+                        ▼
+                  Role Dashboard
+
+
+7. Database tables
+
+- users
+
+| Column     | Purpose          |
+| ---------- | ---------------- |
+| id         | Primary key      |
+| role_id    | User role        |
+| email      | Login email      |
+| password   | Hashed password  |
+| status     | Active/inactive  |
+| created_at | Account creation |
+
+- roles
+
+| Column    | Purpose               |
+| --------- | --------------------- |
+| id        | Primary key           |
+| role_name | Admin/Student/Company |
+
+- students
+
+| Column        | Purpose            |
+| ------------- | ------------------ |
+| id            | Primary key        |
+| user_id       | Linked user        |
+| student_code  | College student ID |
+| first_name    | First name         |
+| last_name     | Last name          |
+| phone         | Contact            |
+| gender        | Gender             |
+| date_of_birth | DOB                |
+| course        | Course             |
+| branch        | Department         |
+| semester      | Current semester   |
+| passing_year  | Graduation year    |
+| cgpa          | Academic score     |
+| skills        | Skills             |
+| resume        | Resume path        |
+| profile_photo | Photo              |
+| created_at    | Record creation    |
+
+- companies
+
+| Column          | Purpose                   |
+| --------------- | ------------------------- |
+| id              | Primary key               |
+| user_id         | Linked user               |
+| company_name    | Company                   |
+| industry        | Industry                  |
+| description     | Description               |
+| website         | Website                   |
+| email           | Contact email             |
+| phone           | Contact number            |
+| address         | Address                   |
+| city            | City                      |
+| state           | State                     |
+| logo            | Logo                      |
+| approval_status | Pending/approved/rejected |
+| created_at      | Creation                  |
+
+- jobs
+
+| Column               | Purpose                   |
+| -------------------- | ------------------------- |
+| id                   | Primary key               |
+| company_id           | Company                   |
+| job_title            | Job title                 |
+| description          | Job description           |
+| job_type             | Full-time/internship/etc. |
+| location             | Job location              |
+| salary               | Salary/package            |
+| vacancies            | Number of positions       |
+| minimum_cgpa         | Eligibility               |
+| eligible_branch      | Eligible branch           |
+| passing_year         | Eligible batch            |
+| application_deadline | Deadline                  |
+| status               | Open/closed               |
+| created_at           | Creation                  |
+
+- applications
+
+| Column           | Purpose                               |
+| ---------------- | ------------------------------------- |
+| id               | Primary key                           |
+| job_id           | Job                                   |
+| student_id       | Student                               |
+| application_date | Applied date                          |
+| status           | Applied/shortlisted/rejected/selected |
+| remarks          | Notes                                 |
+| updated_at       | Last update                           |
+
+- interviews
+
+| Column         | Purpose                       |
+| -------------- | ----------------------------- |
+| id             | Primary key                   |
+| application_id | Application                   |
+| interview_date | Date                          |
+| interview_time | Time                          |
+| mode           | Online/offline                |
+| meeting_link   | Online link                   |
+| venue          | Physical location             |
+| remarks        | Notes                         |
+| status         | Scheduled/completed/cancelled |
+
+- placements
+
+| Column         | Purpose            |
+| -------------- | ------------------ |
+| id             | Primary key        |
+| application_id | Application        |
+| student_id     | Student            |
+| company_id     | Company            |
+| job_id         | Job                |
+| package        | Final package      |
+| joining_date   | Joining date       |
+| placement_date | Placement date     |
+| status         | Selected/confirmed |
+
+- notifications
+
+| Column     | Purpose            |
+| ---------- | ------------------ |
+| id         | Primary key        |
+| user_id    | Recipient          |
+| title      | Notification title |
+| message    | Message            |
+| is_read    | Read status        |
+| created_at | Creation           |
+
+- password_resets
+
+| Column     | Purpose      |
+| ---------- | ------------ |
+| id         | Primary key  |
+| user_id    | User         |
+| token      | Reset token  |
+| expires_at | Expiration   |
+| used       | Token status |
+| created_at | Creation     |
+
+- contact_messages
+
+| Column     | Purpose          |
+| ---------- | ---------------- |
+| id         | Primary key      |
+| name       | Sender           |
+| email      | Sender email     |
+| subject    | Subject          |
+| message    | Message          |
+| status     | New/read/replied |
+| created_at | Creation         |
+
+8. Pages
+Public pages
+/
+├── index.php
+├── about.php
+├── how_it_works.php
+├── companies.php
+├── contact.php
+
+auth/
+│   ├── login.php
+│   ├── register.php
+│   ├── logout.php
+│   ├── forgot-password.php
+│   ├── reset-password.php
+
+9. Student pages
+/student/
+├── dashboard.php
+├── profile.php
+├── edit-profile.php
+├── jobs.php
+├── job-details.php
+├── applications.php
+├── application-details.php
+├── interviews.php
+├── placements.php
+├── notifications.php
+└── settings.php
+
+10. Company pages
+/company/
+├── dashboard.php
+├── profile.php
+├── edit-profile.php
+├── jobs.php
+├── create-job.php
+├── edit-job.php
+├── applicants.php
+├── applicant-details.php
+├── interviews.php
+├── placements.php
+├── notifications.php
+└── settings.php
+
+11. Admin pages
+/admin/
+├── dashboard.php
+├── students.php
+├── student-details.php
+├── companies.php
+├── company-details.php
+├── jobs.php
+├── job-details.php
+├── applications.php
+├── interviews.php
+├── placements.php
+├── reports.php
+├── notifications.php
+└── settings.php
+
+12. Upload
+/uploads/
+├── resumes/
+├── profile/
+
+14. Technology stack
+
+Keep it simple.
+
+Frontend
+├── HTML5
+├── CSS3
+├── Bootstrap
+├── JavaScript
+├── JavaScript
+└── jQuery
+
+Backend
+└── PHP
+
+Database
+└── MySQL
+
+Server
+└── Apache / XAMPP

@@ -1,0 +1,4 @@
+# Deny all web access to the local mail outbox and other internal storage.
+# The password-reset outbox contains one-time links and must never be
+# reachable over HTTP.
+Require all denied

@@ -1,0 +1,6 @@
+﻿Role,Email,Password
+Admin,admin@campushire.edu,Password@123
+Company (approved),recruiter@techcorp.com,Password@123
+Company (pending),hiring@nextgenrobotics.com,Password@123 — shows the Decision 1 pending state
+Student,aarav.sharma@college.edu,Password@123
+Student,rohan.verma@college.edu,Password@124
